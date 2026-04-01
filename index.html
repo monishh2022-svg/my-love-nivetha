@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nivetha 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Sacramento&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c0395a;
+    --rose-light: #e8748a;
+    --rose-pale: #fde8ed;
+    --cream: #fff8f0;
+    --gold: #c9924a;
+    --dark: #1a0a0e;
+    --text: #3d1a22;
+  }
+
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Lato', sans-serif;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; pointer-events: none; z-index: 9999;
+    width: 18px; height: 18px; margin: -9px 0 0 -9px;
+    transition: transform 0.15s ease;
+  }
+  .cursor svg { width: 100%; height: 100%; fill: var(--rose-light); filter: drop-shadow(0 0 4px var(--rose)); }
+
+  /* ── FLOATING PETALS ── */
+  .petal-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal {
+    position: absolute; top: -40px;
+    font-size: 14px; opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ── PAGES ── */
+  .page {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    overflow-y: auto;
+  }
+  .page.hidden { opacity: 0; pointer-events: none; transform: scale(1.04); }
+
+  /* ══════════════════════════════════
+     PAGE 1 — LANDING
+  ══════════════════════════════════ */
+  #page1 {
+    background: radial-gradient(ellipse at 60% 40%, #3d0a18 0%, #1a0a0e 60%, #0d050a 100%);
+  }
+
+  /* Star field */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 48%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 33% 33%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 78% 78%, rgba(255,200,200,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 62% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 45%, rgba(255,255,255,0.6) 0%, transparent 100%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.7; } to { opacity: 1; } }
+
+  .p1-content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 40px 24px;
+    animation: fadeInUp 1.2s ease both;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .p1-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: rgba(255,180,180,0.5); margin-bottom: 20px;
+    animation: fadeInUp 1.2s 0.2s ease both;
+  }
+
+  .p1-name {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(72px, 18vw, 130px);
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(192,57,90,0.8), 0 0 80px rgba(192,57,90,0.4);
+    animation: fadeInUp 1.2s 0.4s ease both, glowPulse 3s 2s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+  @keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 40px rgba(192,57,90,0.8), 0 0 80px rgba(192,57,90,0.4); }
+    50%       { text-shadow: 0 0 60px rgba(232,116,138,1), 0 0 120px rgba(192,57,90,0.6); }
+  }
+
+  .p1-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 4vw, 22px);
+    font-style: italic; font-weight: 300;
+    color: rgba(255,220,230,0.7);
+    letter-spacing: 2px; margin-bottom: 56px;
+    animation: fadeInUp 1.2s 0.6s ease both;
+  }
+
+  /* Heart button */
+  .heart-btn {
+    position: relative;
+    width: 90px; height: 90px;
+    background: none; border: none; cursor: none;
+    animation: fadeInUp 1.2s 0.9s ease both;
+    transition: transform 0.3s ease;
+  }
+  .heart-btn:hover { transform: scale(1.1); }
+  .heart-btn:hover .heart-ring { opacity: 1; transform: scale(1.5); }
+
+  .heart-svg {
+    width: 90px; height: 90px;
+    filter: drop-shadow(0 0 12px rgba(192,57,90,0.9)) drop-shadow(0 0 30px rgba(192,57,90,0.5));
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.12); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.08); }
+    56%       { transform: scale(1); }
+  }
+
+  .heart-ring {
+    position: absolute; inset: -20px;
+    border: 1px solid rgba(192,57,90,0.4); border-radius: 50%;
+    opacity: 0; transition: all 0.4s ease;
+  }
+
+  .btn-label {
+    display: block; margin-top: 18px;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,180,180,0.55);
+    animation: blink 2.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:0.55} 50%{opacity:1} }
+
+  /* ══════════════════════════════════
+     PAGE 2 — KAVITHAI
+  ══════════════════════════════════ */
+  #page2 {
+    background: var(--cream);
+    overflow-y: auto;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .p2-inner {
+    min-height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 60px 24px 80px;
+    position: relative;
+  }
+
+  /* Soft top gradient */
+  #page2::before {
+    content: ''; position: fixed; top: 0; left: 0; right: 0; height: 180px;
+    background: linear-gradient(180deg, #fce4ec 0%, transparent 100%);
+    z-index: 0; pointer-events: none;
+  }
+
+  .p2-back {
+    position: fixed; top: 20px; left: 20px; z-index: 10;
+    background: none; border: 1px solid rgba(192,57,90,0.3); border-radius: 100px;
+    padding: 8px 18px; cursor: none;
+    font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--rose);
+    transition: all 0.3s ease;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .p2-back:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+  /* Date stamp */
+  .date-stamp {
+    position: relative; z-index: 2;
+    font-family: 'Lato', sans-serif; font-size: 11px;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(192,57,90,0.5); margin-bottom: 16px;
+    opacity: 0; animation: revealUp 0.8s 0.2s ease forwards;
+  }
+
+  /* Title */
+  .p2-title {
+    position: relative; z-index: 2;
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(60px, 15vw, 110px);
+    color: var(--rose);
+    line-height: 1; text-align: center;
+    text-shadow: 2px 3px 0px rgba(192,57,90,0.15);
+    margin-bottom: 8px;
+    opacity: 0; animation: revealUp 0.8s 0.4s ease forwards;
+  }
+
+  .p2-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 300;
+    font-size: 16px; letter-spacing: 2px;
+    color: rgba(61,26,34,0.45);
+    margin-bottom: 52px; text-align: center;
+    opacity: 0; animation: revealUp 0.8s 0.6s ease forwards;
+  }
+
+  /* Divider */
+  .divider {
+    width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 0 auto 52px;
+    opacity: 0; animation: revealUp 0.8s 0.7s ease forwards;
+  }
+
+  /* Acrostic poem */
+  .acrostic {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 22px;
+    margin-bottom: 60px; width: 100%; max-width: 500px;
+  }
+
+  .acrostic-line {
+    display: flex; align-items: baseline; gap: 0;
+    opacity: 0;
+  }
+  .acrostic-line:nth-child(1) { animation: revealLeft 0.7s 0.8s ease forwards; }
+  .acrostic-line:nth-child(2) { animation: revealLeft 0.7s 1.0s ease forwards; }
+  .acrostic-line:nth-child(3) { animation: revealLeft 0.7s 1.2s ease forwards; }
+  .acrostic-line:nth-child(4) { animation: revealLeft 0.7s 1.4s ease forwards; }
+  .acrostic-line:nth-child(5) { animation: revealLeft 0.7s 1.6s ease forwards; }
+  .acrostic-line:nth-child(6) { animation: revealLeft 0.7s 1.8s ease forwards; }
+
+  @keyframes revealLeft {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .letter-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 12vw, 80px);
+    font-weight: 600;
+    color: var(--rose);
+    line-height: 1;
+    width: 70px; min-width: 70px;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(192,57,90,0.15);
+  }
+
+  .dash {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: rgba(192,57,90,0.3);
+    margin: 0 14px 0 4px; align-self: center;
+  }
+
+  .word-meaning {
+    display: flex; flex-direction: column; flex: 1;
+  }
+  .word {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 1px; line-height: 1.2;
+  }
+  .emoji-row {
+    font-size: 18px; margin-top: 2px; letter-spacing: 3px;
+  }
+
+  /* Main kavithai */
+  .kavithai-box {
+    position: relative; z-index: 2;
+    background: #fff;
+    border: 1px solid rgba(192,57,90,0.15);
+    border-radius: 24px;
+    padding: 40px 36px;
+    max-width: 480px; width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(192,57,90,0.08);
+    margin-bottom: 48px;
+    opacity: 0; animation: revealUp 0.9s 2.2s ease forwards;
+  }
+
+  .kavithai-box::before {
+    content: '❝';
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    font-size: 48px; color: var(--rose); line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .kavithai-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 4.5vw, 26px);
+    font-style: italic; font-weight: 300;
+    color: var(--text); line-height: 1.9;
+    letter-spacing: 0.5px;
+  }
+
+  .kavithai-text span.highlight {
+    color: var(--rose); font-weight: 600; font-style: normal;
+  }
+
+  /* Heart signature */
+  .signature {
+    position: relative; z-index: 2;
+    text-align: center;
+    opacity: 0; animation: revealUp 0.9s 2.6s ease forwards;
+  }
+  .sig-name {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(40px, 10vw, 64px);
+    color: var(--rose);
+    text-shadow: 1px 2px 0 rgba(192,57,90,0.2);
+    display: block; margin-bottom: 10px;
+  }
+  .sig-hearts {
+    font-size: 22px; letter-spacing: 6px;
+    animation: sigHeartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes sigHeartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+  /* Decorative floating hearts on page 2 */
+  .bg-hearts {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bg-heart {
+    position: absolute; font-size: 14px; opacity: 0;
+    animation: floatHeart linear infinite;
+  }
+  @keyframes floatHeart {
+    0%   { transform: translateY(110vh) rotate(-15deg); opacity: 0; }
+    10%  { opacity: 0.15; }
+    90%  { opacity: 0.1; }
+    100% { transform: translateY(-20px) rotate(15deg); opacity: 0; }
+  }
+
+  /* Messages strip */
+  .msg-strip {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 480px;
+    display: flex; flex-direction: column; gap: 14px;
+    margin-bottom: 60px;
+    opacity: 0; animation: revealUp 0.9s 3.0s ease forwards;
+  }
+  .msg-strip-title {
+    font-family: 'Lato', sans-serif; font-size: 10px;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(192,57,90,0.4); text-align: center; margin-bottom: 6px;
+  }
+  .msg-bubble {
+    background: linear-gradient(135deg, #c0395a, #e8748a);
+    color: #fff; border-radius: 18px 18px 18px 4px;
+    padding: 14px 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-style: italic; line-height: 1.6;
+    box-shadow: 0 4px 20px rgba(192,57,90,0.2);
+  }
+  .msg-bubble.right {
+    background: #fff; color: var(--text);
+    border: 1px solid rgba(192,57,90,0.2);
+    border-radius: 18px 18px 4px 18px; align-self: flex-end;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .msg-meta {
+    font-size: 11px; opacity: 0.5; margin-top: 4px; text-align: right;
+    font-style: normal; font-family: 'Lato', sans-serif; letter-spacing: 1px;
+  }
+
+  /* ── COUNTER on page 1 ── */
+  .counter-wrap {
+    position: relative; z-index: 2;
+    margin-bottom: 36px;
+    animation: fadeInUp 1.2s 0.65s ease both;
+  }
+  .counter-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(192,57,90,0.25);
+    border-radius: 18px;
+    padding: 18px 32px 14px;
+    display: flex; gap: 28px; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+    flex-wrap: wrap;
+  }
+  .counter-unit {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    min-width: 54px;
+  }
+  .counter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 600;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(192,57,90,0.7);
+    transition: transform 0.3s ease;
+  }
+  .counter-lbl {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,180,180,0.45); font-family: 'Lato', sans-serif;
+  }
+  .counter-sep {
+    font-size: 28px; color: rgba(192,57,90,0.35); align-self: flex-start; margin-top: 4px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .counter-since {
+    width: 100%; text-align: center;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,140,160,0.4); margin-top: 8px;
+    font-family: 'Lato', sans-serif;
+    padding-top: 10px;
+    border-top: 1px solid rgba(192,57,90,0.12);
+  }
+  .counter-since span { color: rgba(255,180,180,0.65); }
+
+  /* ── MILESTONE on page 2 ── */
+  .milestone-card {
+    position: relative; z-index: 2;
+    background: linear-gradient(135deg, #fff0f3, #fff8fb);
+    border: 1px solid rgba(192,57,90,0.18);
+    border-radius: 20px;
+    padding: 28px 30px;
+    max-width: 480px; width: 100%;
+    margin-bottom: 36px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(192,57,90,0.07);
+    opacity: 0; animation: revealUp 0.9s 2.0s ease forwards;
+  }
+  .milestone-top {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(192,57,90,0.45); margin-bottom: 14px;
+    font-family: 'Lato', sans-serif;
+  }
+  .milestone-nums {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .m-unit { display: flex; flex-direction: column; align-items: center; }
+  .m-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 600; color: var(--rose); line-height: 1;
+  }
+  .m-lbl {
+    font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: rgba(192,57,90,0.4); font-family: 'Lato', sans-serif; margin-top: 2px;
+  }
+  .m-sep { font-size: 24px; color: rgba(192,57,90,0.2); align-self: flex-start; margin-top: 8px; }
+  .milestone-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-style: italic; color: rgba(61,26,34,0.5);
+    letter-spacing: 0.5px;
+  }
+  .milestone-line strong { color: var(--rose); font-style: normal; }
+
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/>
+  </svg>
+</div>
+
+<!-- Falling petals layer -->
+<div class="petal-layer" id="petalLayer"></div>
+
+<!-- ═══════════════ PAGE 1 ═══════════════ -->
+<div class="page" id="page1">
+  <div class="stars"></div>
+  <div class="p1-content">
+    <div class="p1-eyebrow">A love letter for</div>
+    <div class="p1-name">Nivetha</div>
+    <div class="p1-tagline">Ne indri veru ethuvum theva atrathu alava</div>
+
+    <!-- Live Anniversary Counter -->
+    <div class="counter-wrap">
+      <div class="counter-card">
+        <div class="counter-unit">
+          <div class="counter-num" id="c-years">0</div>
+          <div class="counter-lbl">Years</div>
+        </div>
+        <div class="counter-sep">·</div>
+        <div class="counter-unit">
+          <div class="counter-num" id="c-months">0</div>
+          <div class="counter-lbl">Months</div>
+        </div>
+        <div class="counter-sep">·</div>
+        <div class="counter-unit">
+          <div class="counter-num" id="c-days">0</div>
+          <div class="counter-lbl">Days</div>
+        </div>
+        <div class="counter-sep">·</div>
+        <div class="counter-unit">
+          <div class="counter-num" id="c-hours">0</div>
+          <div class="counter-lbl">Hours</div>
+        </div>
+        <div class="counter-sep">·</div>
+        <div class="counter-unit">
+          <div class="counter-num" id="c-mins">0</div>
+          <div class="counter-lbl">Mins</div>
+        </div>
+        <div class="counter-sep">·</div>
+        <div class="counter-unit">
+          <div class="counter-num" id="c-secs">0</div>
+          <div class="counter-lbl">Secs</div>
+        </div>
+        <div class="counter-since">Together since <span>August 27, 2023 ❤️</span></div>
+      </div>
+    </div>
+
+    <button class="heart-btn" onclick="openPage2()" title="Open">
+      <div class="heart-ring"></div>
+      <svg class="heart-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hg" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ff8fab"/>
+            <stop offset="100%" stop-color="#c0395a"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#hg)" d="M50 85 C50 85 5 55 5 28 C5 14 16 5 28 5 C36 5 44 10 50 18 C56 10 64 5 72 5 C84 5 95 14 95 28 C95 55 50 85 50 85Z"/>
+      </svg>
+      <span class="btn-label">Open for you 💌</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 2 ═══════════════ -->
+<div class="page hidden" id="page2">
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <button class="p2-back" onclick="goBack()">
+    ← Back
+  </button>
+
+  <div class="p2-inner">
+    <div class="date-stamp">Since August 27, 2023 · With all my heart 💍</div>
+    <div class="p2-title">Nivetha</div>
+    <div class="p2-subtitle">ஒரு காதல் கவிதை · A love poem</div>
+    <div class="divider"></div>
+
+    <!-- Acrostic -->
+    <div class="acrostic">
+      <div class="acrostic-line">
+        <span class="letter-big">N</span>
+        <span class="dash">—</span>
+        <div class="word-meaning">
+          <span class="word">Ne</span>
+          <span class="emoji-row">💋</span>
+        </div>
+      </div>
+      <div class="acrostic-line">
+        <span class="letter-big">I</span>
+        <span class="dash">—</span>
+        <div class="word-meaning">
+          <span class="word">Indri</span>
+          <span class="emoji-row">❤️</span>
+        </div>
+      </div>
+      <div class="acrostic-line">
+        <span class="letter-big">V</span>
+        <span class="dash">—</span>
+        <div class="word-meaning">
+          <span class="word">Veru</span>
+          <span class="emoji-row">🫂</span>
+        </div>
+      </div>
+      <div class="acrostic-line">
+        <span class="letter-big">E</span>
+        <span class="dash">—</span>
+        <div class="word-meaning">
+          <span class="word">Ethuvum</span>
+          <span class="emoji-row">🥰</span>
+        </div>
+      </div>
+      <div class="acrostic-line">
+        <span class="letter-big">TH</span>
+        <span class="dash">—</span>
+        <div class="word-meaning">
+          <span class="word">Thevai</span>
+          <span class="emoji-row">🙈</span>
+        </div>
+      </div>
+      <div class="acrostic-line">
+        <span class="letter-big">A</span>
+        <span class="dash">—</span>
+        <div class="word-meaning">
+          <span class="word">Atrathu Alava</span>
+          <span class="emoji-row">🛐 💗 💯</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Milestone card -->
+    <div class="milestone-card">
+      <div class="milestone-top">💍 Our Love Story · Since August 27, 2023</div>
+      <div class="milestone-nums">
+        <div class="m-unit"><div class="m-num" id="m-days">0</div><div class="m-lbl">Days</div></div>
+        <div class="m-sep">·</div>
+        <div class="m-unit"><div class="m-num" id="m-hours">0</div><div class="m-lbl">Hours</div></div>
+        <div class="m-sep">·</div>
+        <div class="m-unit"><div class="m-num" id="m-mins">0</div><div class="m-lbl">Minutes</div></div>
+      </div>
+      <div class="milestone-line">of loving you <strong>atrathu alava</strong> 💗</div>
+    </div>
+
+    <!-- Main kavithai box -->
+    <div class="kavithai-box">
+      <p class="kavithai-text">
+        <span class="highlight">Ne</span> indri<br>
+        <span class="highlight">Veru</span> ethuvum<br>
+        <span class="highlight">Thevai</span> illai —<br><br>
+        En ullam unnai mattume<br>
+        <span class="highlight">Atrathu alava</span><br>
+        kaadhalikirathe...
+      </p>
+    </div>
+
+    <!-- Starred messages recreated -->
+    <div class="msg-strip">
+      <div class="msg-strip-title">⭐ From the heart</div>
+      <div class="msg-bubble">
+        "Ni thedumbothu un arugil elamal erukalam...<br>
+        Aanal nenaikum bothu yenakanaval manathil erupen 🦋"
+        <div class="msg-meta">Sep 3 · 4:18 PM ✓✓</div>
+      </div>
+      <div class="msg-bubble right">
+        "Ne sevi asaithaal Agni edame por kozuven!! 🥰<br>
+        Unakage entha neerai yethirkoza maaatena!"
+        <div class="msg-meta">Sep 3 · 9:15 PM ✓✓</div>
+      </div>
+      <div class="msg-bubble">
+        "Nenaivaga ala uir aage 💯💋❤️"
+        <div class="msg-meta">Sep 3</div>
+      </div>
+    </div>
+
+    <!-- Signature -->
+    <div class="signature">
+      <span class="sig-name">Nivetha ❤️</span>
+      <div class="sig-hearts">💋 🫂 ❤️ 💯</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Cursor ── */
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+
+  /* ── Petals on page 1 ── */
+  const petals = ['🌸','🌹','🌺','💐','🌷'];
+  const pl = document.getElementById('petalLayer');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (10 + Math.random() * 12) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    pl.appendChild(p);
+  }
+
+  /* ── Floating hearts on page 2 ── */
+  const bh = document.getElementById('bgHearts');
+  const heartEmojis = ['❤️','💕','💗','💖','💝','💓'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'bg-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (10 + Math.random() * 14) + 'px';
+    h.style.animationDuration = (10 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 14) + 's';
+    bh.appendChild(h);
+  }
+
+  /* ── Page transitions ── */
+  function openPage2() {
+    document.getElementById('page1').classList.add('hidden');
+    const p2 = document.getElementById('page2');
+    p2.classList.remove('hidden');
+    p2.scrollTop = 0;
+    p2.querySelectorAll('[style*="animation"]').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = '';
+    });
+  }
+
+  function goBack() {
+    document.getElementById('page2').classList.add('hidden');
+    document.getElementById('page1').classList.remove('hidden');
+  }
+
+  /* ── Live Anniversary Counter ── */
+  const PROPOSAL_DATE = new Date('2023-08-27T00:00:00');
+
+  function updateCounter() {
+    const now  = new Date();
+    const diff = now - PROPOSAL_DATE; // ms
+
+    const totalSecs  = Math.floor(diff / 1000);
+    const totalMins  = Math.floor(diff / 60000);
+    const totalHours = Math.floor(diff / 3600000);
+    const totalDays  = Math.floor(diff / 86400000);
+
+    // y/m/d breakdown
+    let y = now.getFullYear() - PROPOSAL_DATE.getFullYear();
+    let m = now.getMonth()    - PROPOSAL_DATE.getMonth();
+    let d = now.getDate()     - PROPOSAL_DATE.getDate();
+    if (d < 0) { m--; const prev = new Date(now.getFullYear(), now.getMonth(), 0); d += prev.getDate(); }
+    if (m < 0) { y--; m += 12; }
+
+    const h   = now.getHours();
+    const min = now.getMinutes();
+    const s   = now.getSeconds();
+
+    // Page 1 counter
+    setText('c-years',  y);
+    setText('c-months', m);
+    setText('c-days',   d);
+    setText('c-hours',  String(h).padStart(2,'0'));
+    setText('c-mins',   String(min).padStart(2,'0'));
+    setText('c-secs',   String(s).padStart(2,'0'));
+
+    // Page 2 milestone
+    setText('m-days',  totalDays.toLocaleString());
+    setText('m-hours', totalHours.toLocaleString());
+    setText('m-mins',  totalMins.toLocaleString());
+  }
+
+  function setText(id, val) {
+    const el = document.getElementById(id);
+    if (el && el.textContent !== String(val)) {
+      el.style.transform = 'scale(1.18)';
+      el.textContent = val;
+      setTimeout(() => el.style.transform = 'scale(1)', 200);
+    }
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+</script>
+</body>
+</html>
